@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس | مستر سامح زاهر</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-logo">س ز</span>
+      <span class="brand-text"><span class="brand-name" data-brand="name">مستر سامح زاهر</span>
+      <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
+    <button class="menu-toggle" aria-label="القائمة">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+<div class="print-brand" data-print-brand></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs" id="crumbs">الرئيسية / الكورسات</div>
+    <h1 id="lessonTitle">الدرس</h1>
+    <p id="lessonSub"></p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="container">
+    <div class="lesson-layout">
+      <main id="content"></main>
+      <aside>
+        <div class="side-card"><h3>أجزاء الدرس</h3><ul class="parts-list" id="partsNav"></ul></div>
+        <div class="side-card"><h3>أهداف الدرس</h3><ul id="goals" style="font-size:14px;padding-inline-start:1.1rem;color:var(--muted)"></ul></div>
+        <div class="side-card"><h3>اطبع الدرس</h3>
+          <p style="font-size:13px;color:var(--muted)">نسخة نضيفة من غير قوائم وأزرار، بهيدر وفوتر بالبراندنج.</p>
+          <button class="btn btn-ghost btn-sm" data-print>طباعة / حفظ PDF</button></div>
+        <div class="side-card"><h3>تنقل</h3><div id="navBtns" style="display:grid;gap:8px"></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
+        <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
+        <p style="font-size:13.5px;color:#A9BCB1" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
+      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
+  </div>
+</footer>
+<div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
+
+<script src="seed.js"></script><script src="questions.js"></script>
+<script src="store.js"></script><script src="app.js"></script>
+<script>
+function ytEmbed(url) {
+  var m = String(url || '').match(/(?:youtu\.be\/|v=|embed\/)([\w-]{6,})/);
+  return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] : null;
+}
+function renderVideo(p) {
+  var url = String(p.url || '').trim();
+  if (!url) {
+    return '<div class="video-frame"><div class="video-placeholder"><div class="play">▶</div><b>مكان الفيديو</b>' +
+      '<div style="font-size:13px;margin-top:6px">' + UI.esc(p.note || 'يتضاف من لوحة التحكم: رابط يوتيوب أو ملف mp4 محلي') + '</div></div></div>';
+  }
+  if (/\.(mp4|webm|ogv|ogg|m4v)(\?|#|$)/i.test(url) || /^assets\//i.test(url)) {
+    return '<div class="video-frame"><video controls playsinline preload="metadata" src="' + UI.esc(url) + '"></video></div>' +
+      '<p style="font-size:12.5px;color:var(--muted);margin-top:8px">ملف محلي — بيشتغل أوفلاين.</p>';
+  }
+  var emb = ytEmbed(url);
+  if (emb) return '<div class="video-frame"><iframe src="' + emb + '" allowfullscreen title="' + UI.esc(p.title) + '"></iframe></div>';
+  return '<div class="video-frame"><div class="video-placeholder"><b>رابط الفيديو</b><div style="font-size:13px;margin-top:6px"><a href="' + UI.esc(url) + '" target="_blank" rel="noopener" style="color:var(--gold-2)">افتح الفيديو</a></div></div></div>';
+}
+function renderMedia(lesson) {
+  var media = lesson.media || [];
+  if (!media.length) {
+    return '<div class="media-empty"><b>مكان الصور والرسوم المتحركة</b><div>ضيف صور الشرح أو رسوم GIF/MP4 من لوحة التحكم، وهتظهر هنا وتتطبع مع الدرس.</div></div>';
+  }
+  return '<div class="media-grid">' + media.map(function (m) {
+    var isVid = m.type === 'video' || /\.(mp4|webm|gif)$/i.test(m.src || '');
+    var inner = isVid
+      ? '<video src="' + UI.esc(m.src) + '" controls muted loop playsinline preload="metadata"></video>'
+      : '<img src="' + UI.esc(m.src) + '" alt="' + UI.esc(m.caption || '') + '" loading="lazy">';
+    return '<figure class="media-item">' + inner + (m.caption ? '<figcaption>' + UI.esc(m.caption) + '</figcaption>' : '') + '</figure>';
+  }).join('') + '</div>';
+}
+function renderSections(secs) {
+  return secs.map(function (s) {
+    var h = '<h4>' + UI.esc(s.heading) + '</h4>';
+    h += (s.paragraphs || []).map(function (p) { return '<p>' + UI.esc(p) + '</p>'; }).join('');
+    if ((s.list || []).length) h += '<ul>' + s.list.map(function (x) { return '<li>' + UI.esc(x) + '</li>'; }).join('') + '</ul>';
+    if ((s.ordered || []).length) h += '<ol>' + s.ordered.map(function (x) { return '<li>' + UI.esc(x) + '</li>'; }).join('') + '</ol>';
+    if ((s.pairs || []).length) {
+      h += '<div style="overflow:auto;margin:12px 0"><table class="table"><thead><tr><th style="width:34%">البند</th><th>الشرح</th></tr></thead><tbody>' +
+        s.pairs.map(function (p) { return '<tr><td><b>' + UI.esc(p[0]) + '</b></td><td>' + UI.esc(p[1]) + '</td></tr>'; }).join('') +
+        '</tbody></table></div>';
+    }
+    if (s.note && s.note.body) h += '<div class="expl"><b>' + UI.esc(s.note.title || 'ملاحظة') + ':</b> ' + UI.esc(s.note.body) + '</div>';
+    return h;
+  }).join('');
+}
+document.addEventListener('DOMContentLoaded', function () {
+  Store.init(); UI.fillBrand();
+  var id = UI.qs('id');
+  var lesson = id ? Store.lesson(id) : (Store.all().lessons || [])[0];
+  if (!lesson) { document.getElementById('content').innerHTML = '<div class="card"><p>الدرس غير موجود.</p></div>'; return; }
+  var unit = Store.unit(lesson.unitId) || {};
+  document.title = lesson.title + ' | مستر سامح زاهر';
+  document.getElementById('crumbs').innerHTML = '<a href="index.html" style="color:var(--gold-2)">الرئيسية</a> / <a href="courses.html" style="color:var(--gold-2)">الكورسات</a> / <a href="course.html?id=' + unit.id + '" style="color:var(--gold-2)">وحدة ' + UI.esc(unit.code || '') + '</a>';
+  document.getElementById('lessonTitle').textContent = lesson.code + ' — ' + lesson.title;
+  document.getElementById('lessonSub').textContent = lesson.summary || '';
+  document.getElementById('goals').innerHTML = (lesson.goals || []).map(function (g) { return '<li>' + UI.esc(g) + '</li>'; }).join('') || '<li>—</li>';
+
+  var qCount = Store.questions(lesson.id).length;
+  var parts = lesson.parts || [];
+  var html = '';
+  parts.forEach(function (p) {
+    if (p.kind === 'video') {
+      html += '<section class="part part--video' + (p.url ? '' : ' part--empty') + '"><h2>' + UI.esc(p.title) + ' <span class="pill">فيديو</span></h2>' + renderVideo(p) + '</section>';
+    } else if (p.kind === 'notes' && p.title === 'Study Notes') {
+      html += '<section class="part"><h2>Study Notes <span class="pill">ملاحظات</span></h2><div class="notes">' +
+        renderSections(lesson.sections || []) +
+        (lesson.figure ? '<p style="color:var(--muted);font-size:13.5px">' + UI.esc(lesson.figure) + '</p>' : '') + '</div></section>' +
+        '<section class="part"><h2>صور ورسوم متحركة <span class="pill">وسائط</span></h2>' + renderMedia(lesson) + '</section>';
+    } else if (p.kind === 'notes') {
+      html += '<section class="part"><h2>Revision Card <span class="pill">مراجعة سريعة</span></h2><div class="notes">' +
+        '<p><b>الفكرة الأساسية:</b> ' + UI.esc(lesson.summary || '') + '</p>' +
+        ((lesson.terms || []).length ? '<div style="overflow:auto"><table class="table"><thead><tr><th style="width:32%">المصطلح</th><th>التعريف</th></tr></thead><tbody>' +
+          lesson.terms.map(function (t) { return '<tr><td><b>' + UI.esc(t[0]) + '</b></td><td>' + UI.esc(t[1]) + '</td></tr>'; }).join('') +
+          '</tbody></table></div>' : '') + '</div></section>';
+    } else if (p.kind === 'quiz') {
+      html += '<section class="part"><h2>اختبار الدرس <span class="pill">' + qCount + ' سؤال</span></h2>' +
+        '<p style="color:var(--muted);font-size:14.5px">أسئلة على الدرس بنفس أنواع أسئلة الامتحان، بتتصحح فورًا مع شرح لكل إجابة.</p>' +
+        '<a class="btn btn-gold" href="exam.html?scope=lesson&lesson=' + encodeURIComponent(lesson.id) + '">ابدأ اختبار الدرس</a></section>';
+    }
+  });
+  document.getElementById('content').innerHTML = html;
+
+  document.getElementById('partsNav').innerHTML = parts.map(function (p) {
+    var k = p.kind === 'video' ? 'فيديو' : (p.kind === 'quiz' ? qCount + ' سؤال' : 'ملاحظات');
+    return '<li><span>' + UI.esc(p.title) + '</span><span class="k">' + k + '</span></li>';
+  }).join('');
+
+  var ls = Store.lessons(lesson.unitId);
+  var i = ls.findIndex(function (l) { return l.id === lesson.id; });
+  var nav = '';
+  if (i > 0) nav += '<a class="btn btn-ghost btn-sm" href="lesson.html?id=' + ls[i - 1].id + '">← الدرس السابق</a>';
+  if (i < ls.length - 1) nav += '<a class="btn btn-green btn-sm" href="lesson.html?id=' + ls[i + 1].id + '">الدرس التالي →</a>';
+  nav += '<a class="btn btn-soft btn-sm" href="course.html?id=' + lesson.unitId + '">كل دروس الوحدة</a>';
+  document.getElementById('navBtns').innerHTML = nav;
+});
+</script>
+</body>
+</html>

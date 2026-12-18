@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم | مستر سامح زاهر</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<header class="site-header no-print">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-logo">س ز</span>
+      <span class="brand-text"><span class="brand-name" data-brand="name">مستر سامح زاهر</span>
+      <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
+    <button class="menu-toggle" aria-label="القائمة">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+<div class="print-brand" data-print-brand></div>
+
+<div class="page-head no-print">
+  <div class="container">
+    <div class="crumbs">الرئيسية / لوحة التحكم</div>
+    <h1>لوحة التحكم</h1>
+    <p>إدارة الوحدات والدروس والأسئلة، والنتائج، وإعدادات المنصة.</p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="container">
+    <div id="gate" style="max-width:440px;margin:0 auto">
+      <div class="card">
+        <h3>دخول المستر</h3>
+        <p style="font-size:14px;color:var(--muted)">اكتب كلمة السر. (كلمة السر الافتراضية: <code dir="ltr">samah2027</code> — تقدر تغيّرها من الإعدادات)</p>
+        <div class="field"><label>كلمة السر</label><input type="password" id="pwInput" placeholder="••••••••"></div>
+        <button class="btn btn-gold" id="pwBtn" style="width:100%">دخول</button>
+        <p id="pwErr" style="color:var(--bad);font-size:13px;display:none;margin-top:10px">كلمة السر غلط.</p>
+      </div>
+    </div>
+
+    <div id="dashWrap" style="display:none">
+      <div class="dash">
+        <aside class="dash-side no-print">
+          <button data-tab="overview" class="active">نظرة عامة</button>
+          <button data-tab="units">الوحدات والدروس</button>
+          <button data-tab="questions">الأسئلة</button>
+          <button data-tab="content">استيراد وتصدير</button>
+          <button data-tab="results">نتائج الطلبة</button>
+          <button data-tab="settings">الإعدادات</button>
+          <button id="logoutBtn" style="color:var(--bad)">خروج</button>
+        </aside>
+        <main class="dash-panel" id="panel"></main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box"><h3 id="modalTitle">تعديل</h3><div id="modalBody"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-start;margin-top:18px">
+    <button class="btn btn-gold" id="modalSave">حفظ</button>
+    <button class="btn btn-ghost" id="modalCancel">إلغاء</button>
+  </div></div></div>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
+        <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
+        <p style="font-size:13.5px;color:#A9BCB1" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
+      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
+  </div>
+</footer>
+<div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
+
+<script src="seed.js"></script><script src="questions.js"></script>
+<script src="store.js"></script><script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

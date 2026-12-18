@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكورسات | مستر سامح زاهر</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-logo">س ز</span>
+      <span class="brand-text"><span class="brand-name" data-brand="name">مستر سامح زاهر</span>
+      <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
+    <button class="menu-toggle" aria-label="القائمة">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+<div class="print-brand" data-print-brand></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs">الرئيسية / الكورسات</div>
+    <h1>الكورسات</h1>
+    <p>اختار الكورس، وبعدها اختار الوحدة والدرس اللي عايز تبدأ بيه.</p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="container">
+    <div class="cards grid-2" id="courseList"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container">
+    <div class="section-head"><div class="section-label">الوحدات</div><h2>كل الوحدات والدروس</h2></div>
+    <div id="units"></div>
+    <div style="text-align:center;margin-top:20px">
+      <a class="btn btn-gold" href="exam.html">امتحان شامل (25 سؤال)</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
+        <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
+        <p style="font-size:13.5px;color:#A9BCB1" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
+      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
+  </div>
+</footer>
+<div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
+
+<script src="seed.js"></script><script src="questions.js"></script>
+<script src="store.js"></script><script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  Store.init(); UI.fillBrand();
+  var courses = Store.all().courses || [];
+  document.getElementById('courseList').innerHTML = courses.map(function (c) {
+    var units = (c.units || []).map(function (id) { return Store.unit(id); }).filter(Boolean);
+    var lessons = units.reduce(function (n, u) { return n + Store.lessons(u.id).length; }, 0);
+    var qs = units.reduce(function (n, u) { return n + Store.questions().filter(function(q){return q.unitId===u.id;}).length; }, 0);
+    return '<article class="card course-card">' +
+      '<div class="course-badge">' + UI.esc(c.badge || 'كورس') + '</div>' +
+      '<h3>' + UI.esc(c.title) + '</h3>' +
+      '<p>' + UI.esc(c.subtitle || '') + '</p>' +
+      '<div class="course-meta"><span>' + units.length + ' وحدات</span><span>' + lessons + ' دروس</span><span>' + qs + ' سؤال</span></div>' +
+      '<p style="font-size:14px">' + UI.esc(c.description || '') + '</p>' +
+      '<a class="btn btn-green" href="course.html?id=' + encodeURIComponent(units[0] ? units[0].id : '') + '">ابدأ الكورس</a></article>';
+  }).join('');
+
+  document.getElementById('units').innerHTML = Store.units().map(function (u) {
+    var ls = Store.lessons(u.id);
+    return '<div class="unit open"><div class="unit-head"><div class="unit-code">' + UI.esc(u.code) + '</div>' +
+      '<div class="unit-title"><h3>' + UI.esc(u.title) + '</h3><span>' + UI.esc(u.titleEn || '') + '</span></div>' +
+      '<div class="unit-count">' + ls.length + ' دروس</div></div>' +
+      '<div class="unit-body">' + ls.map(function (l) {
+        return '<a class="lesson-row" href="lesson.html?id=' + encodeURIComponent(l.id) + '">' +
+          '<span class="lcode">' + UI.esc(l.code) + '</span>' +
+          '<span class="ltitle"><b>' + UI.esc(l.title) + '</b><small>' + UI.esc(l.titleEn || '') + '</small></span>' +
+          '<span class="lmeta">' + Store.questions(l.id).length + ' سؤال</span></a>';
+      }).join('') + '</div></div>';
+  }).join('');
+});
+</script>
+</body>
+</html>

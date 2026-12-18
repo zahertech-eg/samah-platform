@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اعرف مستواك | مستر سامح زاهر</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<header class="site-header no-print">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-logo">س ز</span>
+      <span class="brand-text"><span class="brand-name" data-brand="name">مستر سامح زاهر</span>
+      <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
+    <button class="menu-toggle" aria-label="القائمة">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+<div class="print-brand" data-print-brand></div>
+
+<div class="page-head no-print">
+  <div class="container">
+    <div class="crumbs">الرئيسية / اعرف مستواك</div>
+    <h1>اعرف إنت فين في المنهج — قبل الامتحان مش بعده</h1>
+    <p>25 سؤال بنفس أنواع أسئلة الامتحان، وفي الآخر تقرير يقولك أضعف درس عندك وأضعف نوع سؤال.</p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="container">
+    <div class="cards grid-2" style="align-items:start">
+      <div class="card">
+        <h3>ابدأ الاختبار</h3>
+        <p>الاختبار بياخد حوالي 20 دقيقة، وتقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn btn-gold" href="exam.html?scope=all&count=25&title=اعرف%20مستواك">ابدأ الاختبار (25 سؤال)</a>
+          <a class="btn btn-ghost" href="courses.html">اختار وحدة معينة</a>
+        </div>
+        <div class="expl" style="margin-top:16px"><b>إزاي بيتحسب مستواك؟</b> كل سؤال ليه درجة، والتوصيل والترتيب بيتحسبوا بالجزء الصح. التقرير بيقسّم النتيجة على الوحدة والدرس ونوع السؤال.</div>
+      </div>
+      <div class="card">
+        <h3>آخر نتيجة ليك</h3>
+        <div id="lastResult"><p style="color:var(--muted)">لسه معملتش اختبار على الجهاز ده.</p></div>
+        <div id="weakBox" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:40px"><div class="section-label">شكل التقرير</div><h2>إيه اللي هتشوفه في الآخر</h2></div>
+    <div class="cards grid-3">
+      <div class="card"><div class="icon">%</div><h3>النتيجة الكلية</h3><p>نسبة صح من إجمالي الأسئلة، وعدد الأسئلة اللي جاوبتها.</p></div>
+      <div class="card"><div class="icon">و</div><h3>مستوى كل وحدة ودرس</h3><p>أشرطة ملوّنة: قوي / ناجح / ضعيف / خطر.</p></div>
+      <div class="card"><div class="icon">؟</div><h3>مستوى كل نوع سؤال</h3><p>تعرف هل مشكلتك في التوصيل ولا الترتيب ولا الاختيار.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
+        <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
+        <p style="font-size:13.5px;color:#A9BCB1" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
+      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
+  </div>
+</footer>
+<div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
+
+<script src="seed.js"></script><script src="questions.js"></script>
+<script src="store.js"></script><script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  Store.init(); UI.fillBrand();
+  var rs = Store.results();
+  if (!rs.length) return;
+  var r = rs[0];
+  document.getElementById('lastResult').innerHTML =
+    '<div style="display:flex;align-items:center;gap:16px"><div class="score-ring" style="--p:' + r.pct + ';width:110px;height:110px;margin:0"><div style="width:86px;height:86px"><b style="font-size:22px">' + r.pct + '%</b></div></div>' +
+    '<div><b style="color:var(--green-800)">' + UI.esc(r.title || 'امتحان') + '</b><div style="font-size:13px;color:var(--muted)">' + UI.arDate(r.at) + ' · ' + r.correct + ' من ' + r.total + '</div></div></div>';
+  var weak = (r.byLesson || []).slice().sort(function (a, b) { return a.pct - b.pct; }).slice(0, 3);
+  if (weak.length) {
+    document.getElementById('weakBox').innerHTML = '<div class="expl"><b>أضعف الدروس عندك:</b><br>' + weak.map(function (w) {
+      var l = Store.lesson(w.lessonId);
+      return (l ? l.code + ' — ' + l.title : w.lessonId) + ' (' + w.pct + '%)';
+    }).join('<br>') + '</div><a class="btn btn-green btn-sm" style="margin-top:10px" href="exam.html?scope=weak&lessons=' + weak.map(function (w) { return w.lessonId; }).join(',') + '">اختبر نفسك فيهم</a>';
+  }
+});
+</script>
+</body>
+</html>

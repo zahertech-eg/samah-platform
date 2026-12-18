@@ -1,0 +1,52 @@
+/* ============ نسخة الطباعة ============ */
+@media print{
+  @page{size:A4;margin:14mm 12mm 16mm}
+  body{background:#fff !important;color:#111 !important;font-size:11.5pt;line-height:1.7}
+  .site-header,.site-footer,.nav,.menu-toggle,.btn,.exam-actions,.navgrid,.legend,
+  .dash-side,.toast,.no-print,.hero-actions,.video-frame,.hero-stats,.side-card{display:none !important}
+  body{padding-bottom:16mm}
+  .print-brand{
+    display:block !important;border-bottom:2.5pt solid #114434;padding-bottom:7pt;margin-bottom:10pt;
+  }
+  .print-brand .pb-top{display:block}
+  .print-brand b{font-size:13pt;color:#08251C;display:block;margin-bottom:1pt}
+  .print-brand span{font-size:9pt;color:#444;display:block;margin-bottom:1pt}
+  .print-brand .pb-phone{font-size:9.5pt;font-weight:bold;direction:ltr;color:#114434;text-align:left;display:block;margin-top:2pt}
+  .print-footer{
+    display:block !important;position:static;border-top:1pt solid #999;
+    margin-top:14pt;padding-top:3pt;font-size:8.5pt;color:#444;text-align:center;break-inside:avoid;
+  }
+  a{color:#111 !important;text-decoration:none}
+  .page-head,.hero{background:#fff !important;color:#111 !important;padding:0 0 8pt !important}
+  .page-head h1,.hero h1{color:#08251C !important;font-size:16pt}
+  .page-head p,.hero p{color:#333 !important}
+  .crumbs,.eyebrow,.section-label{color:#666 !important}
+  .card,.part,.q-card,.report,.unit,.review-item,.week{
+    box-shadow:none !important;border:.8pt solid #bbb !important;break-inside:avoid;page-break-inside:avoid;
+    background:#fff !important;border-radius:4pt !important;
+  }
+  section.block{padding:8pt 0 !important}
+  .container{width:100% !important}
+  .grid-2,.grid-3,.grid-4,.steps{grid-template-columns:1fr 1fr !important;gap:6pt !important}
+  .notes,.q-prompt{color:#111 !important}
+  .part h2,.q-head{break-after:avoid}
+  .expl{border-inline-start:2.5pt solid #C9A24A !important;background:#FBF8EF !important}
+  .opt,.order-item,.match-row{border-color:#bbb !important;background:#fff !important}
+  .opt.correct{border-color:#1F7A4D !important;background:#F0F8F3 !important}
+  .opt.wrong{border-color:#B03A2E !important;background:#FDF1EF !important}
+  .review-item{page-break-inside:avoid}
+  .q-card{page-break-inside:avoid}
+  h1,h2,h3{color:#08251C !important}
+  .print-answers{display:block !important}
+  .part--empty,.media-empty,.video-placeholder{display:none !important}
+  .part--empty{display:none !important}
+  .part{padding:8pt 10pt !important;margin-bottom:8pt !important}
+  .media-grid{grid-template-columns:1fr 1fr !important}
+  .print-footer{background:#fff !important}
+}
+.print-brand,.print-footer,.print-answers,#printSheet{display:none}
+@media print{
+  .sheet-mode #examRoot,.sheet-mode #reportArea,.sheet-mode #reviewArea{display:none !important}
+  .sheet-mode #printSheet{display:block !important}
+  .sheet-mode .review-item{break-inside:avoid}
+}

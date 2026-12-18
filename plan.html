@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطتي الأسبوعية | مستر سامح زاهر</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<header class="site-header no-print">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-logo">س ز</span>
+      <span class="brand-text"><span class="brand-name" data-brand="name">مستر سامح زاهر</span>
+      <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
+    <button class="menu-toggle" aria-label="القائمة">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+<div class="print-brand" data-print-brand></div>
+
+<div class="page-head no-print">
+  <div class="container">
+    <div class="crumbs">الرئيسية / خطتي</div>
+    <h1>خطتك للأمتحان أسبوع بأسبوع</h1>
+    <p>قولّي وصلت لحد فين وتاريخ الامتحان، وخد خطة مكتوبة تقدر تطبعها.</p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="container">
+    <div class="cards grid-2" style="align-items:start">
+      <div class="plan-form no-print">
+        <h3 style="color:var(--green-800)">4 أسئلة سريعة</h3>
+        <div class="field">
+          <label>1) وصلت لحد فين؟</label>
+          <select id="currentLesson"></select>
+          <div class="hint">اختار آخر درس خلصته، والخطة تبدأ من اللي بعده.</div>
+        </div>
+        <div class="field">
+          <label>2) إزاي تحب تمشي؟</label>
+          <select id="mode">
+            <option value="continue">أكمل من المكان اللي وصلت له</option>
+            <option value="all">ابدأ من أول المنهج</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>3) تاريخ الامتحان</label>
+          <input type="date" id="examDate">
+          <div class="hint">الخطة بتتحسب لحد التاريخ ده.</div>
+        </div>
+        <div class="field">
+          <label>4) هدفك</label>
+          <input type="text" value="أخلّص المنهج كله وأراجع قبل الامتحان" readonly>
+          <div class="hint">الخطة بتجمع: درس جديد + اختبار + مراجعة أضعف جزء.</div>
+        </div>
+        <button class="btn btn-gold" id="genBtn">اعمل خطتي</button>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>الخطة بتتبني إزاي؟</h3>
+          <p>بتحسب الأسابيع من النهارده لتاريخ الامتحان، وتوزّع الدروس الباقية عليها. كل أسبوع فيه: درس جديد، اختبار الدرس، وامتحان الوحدة لما تخلصها، ومراجعة لأضعف جزء عندك.</p>
+        </div>
+        <div class="card">
+          <h3>نصيحة</h3>
+          <p>اعمل «اعرف مستواك» الأول، عشان تعرف أضعف درس ونوع سؤال، والخطة تبقى مبنية على حاجة حقيقية.</p>
+          <a class="btn btn-ghost btn-sm" href="know.html" style="margin-top:8px">اعرف مستواك</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="planOut" style="display:none;margin-top:30px"></div>
+    <div id="planActions" style="display:none;gap:10px;flex-wrap:wrap;margin-top:16px" class="no-print">
+      <button class="btn btn-green" id="printPlan">اطبع الخطة</button>
+      <a class="btn btn-soft" href="exam.html?scope=all&count=25&title=امتحان%20شامل">امتحان شامل</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
+        <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
+        <p style="font-size:13.5px;color:#A9BCB1" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
+      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
+  </div>
+</footer>
+<div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
+
+<script src="seed.js"></script><script src="questions.js"></script>
+<script src="store.js"></script><script src="app.js"></script>
+<script src="plan.js"></script>
+</body>
+</html>

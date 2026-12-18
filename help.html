@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح المنصة | مستر سامح زاهر</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<header class="site-header no-print">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-logo">س ز</span>
+      <span class="brand-text"><span class="brand-name" data-brand="name">مستر سامح زاهر</span>
+      <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
+    <button class="menu-toggle" aria-label="القائمة">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+<div class="print-brand" data-print-brand></div>
+
+<div class="page-head no-print">
+  <div class="container">
+    <div class="crumbs">الرئيسية / شرح المنصة</div>
+    <h1>شرح المنصة</h1>
+    <p>كل حاجة عن الصفحات، ولوحة التحكم، وإزاي تضيف درس، وإزاي ترفعها أونلاين أو تشتغل أوفلاين.</p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="container" style="max-width:900px">
+
+    <h2 style="color:var(--green-800)">1) الصفحات</h2>
+    <table class="table" style="margin-bottom:24px">
+      <thead><tr><th style="width:30%">الصفحة</th><th>بتعمل إيه</th></tr></thead>
+      <tbody>
+        <tr><td><b>index.html</b></td><td>الرئيسية: الهيرو، مين المستر، الكورسات، طريقة المذاكرة، أنواع الأسئلة، خطة، أسئلة شائعة.</td></tr>
+        <tr><td><b>courses.html</b></td><td>الكورس وكل الوحدات والدروس.</td></tr>
+        <tr><td><b>course.html?id=u1</b></td><td>وحدة واحدة بدروسها.</td></tr>
+        <tr><td><b>lesson.html?id=l1-1</b></td><td>الدرس: فيديو (يوتيوب أو mp4)، صور ورسوم، Study Notes، Revision Card، واختبار الدرس.</td></tr>
+        <tr><td><b>exam.html</b></td><td>محرك الامتحانات: 25 سؤال، ستة أنواع، تصحيح فوري، تقرير مستوى.</td></tr>
+        <tr><td><b>know.html</b></td><td>«اعرف مستواك»: بيستخدم نفس المحرك ويوريك آخر نتيجة وأضعف الدروس.</td></tr>
+        <tr><td><b>plan.html</b></td><td>مولّد الخطة الأسبوعية لحد تاريخ الامتحان.</td></tr>
+        <tr><td><b>dashboard.html</b></td><td>لوحة التحكم بكلمة سر: وحدات، دروس، أسئلة، استيراد/تصدير، نتائج، إعدادات.</td></tr>
+        <tr><td><b>help.html</b></td><td>الصفحة دي.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 style="color:var(--green-800)">2) لوحة التحكم</h2>
+    <p>افتح <code>dashboard.html</code> واكتب كلمة السر (الافتراضية <code dir="ltr">samah2027</code>، وتقدر تغيّرها من تبويب «الإعدادات»).</p>
+    <ul>
+      <li><b>الوحدات والدروس:</b> إضافة/تعديل/حذف وحدة أو درس، ووضع رابط فيديو لكل درس (يوتيوب أو ملف mp4)، وصور ورسوم.</li>
+      <li><b>الأسئلة:</b> إضافة سؤال من ستة أنواع، مع الإجابة الصحيحة والتفسير، وفلترة بالوحدة أو الدرس.</li>
+      <li><b>استيراد وتصدير:</b> نسخة JSON كاملة من المحتوى، واستعادتها على أي جهاز.</li>
+      <li><b>نتائج الطلبة:</b> كل امتحان اتعمل على الجهاز ده: التاريخ، النتيجة، المدة.</li>
+      <li><b>الإعدادات:</b> الاسم واللقب والمدرسة والموبايل والواتساب وتاريخ الامتحان وكلمة السر.</li>
+    </ul>
+
+    <h2 style="color:var(--green-800)">3) إزاي تضيف درس جديد</h2>
+    <ol>
+      <li>لوحة التحكم ← «الوحدات والدروس» ← <b>+ درس</b> جنب الوحدة.</li>
+      <li>اكتب كود الدرس (مثال <code>1-5</code>) والعنوان والملخص والأهداف.</li>
+      <li>حط رابط الفيديو: رابط يوتيوب، أو مسار ملف محلي زي <code dir="ltr">videos/lesson.mp4</code>.</li>
+      <li>ضيف الصور والرسوم: كل سطر <code dir="ltr">img/fig1.png | وصف الصورة</code>.</li>
+      <li>احفظ، وبعدها ضيف أسئلته من تبويب «الأسئلة».</li>
+    </ol>
+    <div class="expl">الشرح المكتوب (Study Notes) والمصطلحات بيتم توليدها من محتوى الكتاب، وبتتعدل من تبويب «استيراد وتصدير» لو حبيت تغيّر النص.</div>
+
+    <h2 style="color:var(--green-800)">4) إزاي ترفعها أونلاين</h2>
+    <ol>
+      <li>فك ضغط الملف، وارفع كل الملفات زي ما هي (من غير أي build) على أي استضافة ستاتيك: Netlify Drop، Cloudflare Pages، GitHub Pages، أو استضافة عادية بالـ FTP.</li>
+      <li>الصفحة الرئيسية لازم تبقى <code>index.html</code> في الجذر.</li>
+      <li>مفيش قاعدة بيانات ولا سيرفر: كل حاجة في المتصفح. لو عايز نفس المحتوى عند كل الطلبة، ارفع نسخة <code>seed.js</code> المحدّثة مع الموقع.</li>
+      <li>لو حابب دومين خاص، اربطه من إعدادات الاستضافة.</li>
+    </ol>
+
+    <h2 style="color:var(--green-800)">5) إزاي تشتغل أوفلاين</h2>
+    <ul>
+      <li>افتح <code>index.html</code> بالدبل كليك من الفولدر — كل حاجة بتشتغل من غير إنترنت.</li>
+      <li>الفيديوهات: اليوتيوب محتاج إنترنت. لو عايز أوفلاين كامل، حط ملفات mp4 في <code>videos/</code> واستخدم مسارها.</li>
+      <li>البيانات (المحتوى والنتائج) محفوظة في المتصفح. لو مسحت بيانات المتصفح هتضيع، فاعمل «تصدير» كل فترة.</li>
+      <li>لو عايز نسخة على فلاشة: انسخ الفولدر كامل، وافتحه من الفلاشة على أي جهاز.</li>
+    </ul>
+
+    <h2 style="color:var(--green-800)">6) الطباعة</h2>
+    <p>كل صفحة درس فيها زرار «طباعة / حفظ PDF»، وصفحة التقرير فيها «اطبع التقرير» و«اطبع المراجعة». الطباعة بتشيل القوائم والأزرار والفيديوهات، وبتضيف هيدر وفوتر بالبراندنج ورقم الموبايل.</p>
+
+    <h2 style="color:var(--green-800)">7) ملاحظة أمنية</h2>
+    <p>لوحة التحكم بكلمة سر على مستوى المتصفح — مناسبة للاستخدام الشخصي على جهازك. لو هتنشر المنصة أونلاين وعايز حماية حقيقية، خلي النسخة اللي عليها لوحة التحكم على جهازك، وانشر نسخة الطلبة من غير صلاحيات التعديل.</p>
+
+    <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap" class="no-print">
+      <a class="btn btn-gold" href="dashboard.html">افتح لوحة التحكم</a>
+      <button class="btn btn-ghost" data-print>اطبع الشرح</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
+        <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
+        <p style="font-size:13.5px;color:#A9BCB1" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
+      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
+  </div>
+</footer>
+<div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
+
+<script src="seed.js"></script><script src="questions.js"></script>
+<script src="store.js"></script><script src="app.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){Store.init();UI.fillBrand();});</script>
+</body>
+</html>
