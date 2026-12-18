@@ -1,4 +1,4 @@
-/* مولَّد تلقائيًا من book_content_ar.json — عدّل المصدر أو استخدم لوحة التحكم */
+/* مولَّد تلقائيًا من data/book_content_ar.json — عدّل المصدر أو استخدم لوحة التحكم */
 window.SEED = {
  "version": 2,
  "settings": {

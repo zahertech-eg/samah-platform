@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مستر سامح زاهر — البرمجة والذكاء الاصطناعي</title>
 <meta name="description" content="منصة مستر سامح زاهر لتعليم البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#05070f"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
@@ -41,7 +41,7 @@
       <p id="heroSub">شرح عربي ومصطلحات إنجليزي، امتحانات بنفس شكل الامتحان، وتقرير يقولك إنت ضعيف فين بالظبط.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="exam.html">ابدأ امتحان تجريبي</a>
-        <a class="btn btn-ghost" href="courses.html" style="border-color:rgba(224,190,106,.7);color:#F6E9C6">تصفح الكورسات</a>
+        <a class="btn btn-ghost" href="courses.html">تصفح الكورسات</a>
       </div>
       <div class="hero-stats" id="heroStats"></div>
     </div>
@@ -66,7 +66,7 @@
     </div>
     <div class="cards grid-2 reveal" style="align-items:center">
       <div class="card" style="padding:0;overflow:hidden">
-        <div style="aspect-ratio:4/3;background:linear-gradient(150deg,var(--green-700),var(--green-900));display:grid;place-items:center">
+        <div style="aspect-ratio:16/10;background:linear-gradient(150deg,#152442,#05070f);display:grid;place-items:center">
           <img data-brand="photo" src="photo.jpg" alt="مستر سامح زاهر" style="width:100%;height:100%;object-fit:cover;object-position:center 20%">
         </div>
       </div>
@@ -74,10 +74,10 @@
         <h3>خبرة في الفصل وفي السوق</h3>
         <p style="margin-bottom:14px">الشرح مبني على اللي بيتسأل فعلاً في الامتحان: كل درس بيخرج منه ملخص، وتمارين، واختبار، وتقرير يقولك إيه اللي محتاج تراجعه.</p>
         <div class="cards grid-2" style="gap:12px">
-          <div class="hero-stat" style="background:var(--gold-soft);border-color:var(--line)"><b style="color:var(--green-800)">خبير</b><span style="color:var(--muted)">البرمجة والذكاء الاصطناعي</span></div>
-          <div class="hero-stat" style="background:var(--gold-soft);border-color:var(--line)"><b style="color:var(--green-800)">بلبيس</b><span style="color:var(--muted)">الثانوية العسكرية بنين</span></div>
-          <div class="hero-stat" style="background:var(--gold-soft);border-color:var(--line)"><b style="color:var(--green-800)">عربي</b><span style="color:var(--muted)">شرح + مصطلحات إنجليزي</span></div>
-          <div class="hero-stat" style="background:var(--gold-soft);border-color:var(--line)"><b style="color:var(--green-800)">24/7</b><span style="color:var(--muted)">المنصة متاحة طول الوقت</span></div>
+          <div class="hero-stat"><b style="color:var(--green-800)">خبير</b><span style="color:var(--muted)">البرمجة والذكاء الاصطناعي</span></div>
+          <div class="hero-stat"><b style="color:var(--green-800)">بلبيس</b><span style="color:var(--muted)">الثانوية العسكرية بنين</span></div>
+          <div class="hero-stat"><b style="color:var(--green-800)">عربي</b><span style="color:var(--muted)">شرح + مصطلحات إنجليزي</span></div>
+          <div class="hero-stat"><b style="color:var(--green-800)">24/7</b><span style="color:var(--muted)">المنصة متاحة طول الوقت</span></div>
         </div>
       </div>
     </div>
@@ -185,8 +185,8 @@
             <span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span>
           </div>
         </div>
-        <p style="font-size:13.5px;color:#A9BCB1" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p>
-        <p style="font-size:13.5px;color:#A9BCB1">للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></p>
+        <p style="font-size:13.5px;color:var(--muted)" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p>
+        <p style="font-size:13.5px;color:var(--muted)">للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></p>
       </div>
       <div>
         <h4>المنصة</h4>
@@ -235,7 +235,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="course.html?id=' + encodeURIComponent(u.id) + '">افتح الوحدة</a></div>' +
       '</article>';
   }).join('');
-  UI.$$('.reveal').forEach(function (el) { el.classList.add('in'); });
+  window.__observeReveals && window.__observeReveals(document);
+  window.__countStats && window.__countStats();
 });
 </script>
 </body>
