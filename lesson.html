@@ -107,6 +107,124 @@ function renderSections(secs) {
     return h;
   }).join('');
 }
+
+/* ===== مشاهد متحركة (Storyboard) ===== */
+function sceneStage(sc) {
+  var items = sc.items || [], v = sc.viz || 'flow', i;
+  if (v === 'timeline') {
+    return '<ol class="viz-timeline">' + items.map(function (it, k) {
+      return '<li class="viz-tl" data-i="' + k + '"><span class="viz-dot"></span><div><b>' + UI.esc(it.l) + '</b><span>' + UI.esc(it.s) + '</span></div></li>';
+    }).join('') + '</ol>';
+  }
+  if (v === 'chip') {
+    return '<div class="viz-chip"><div class="viz-chipbox"><span class="viz-chiplbl">الشريحة</span><div class="viz-dots" data-dots></div></div>' +
+      '<div class="viz-count"><span data-count>—</span><small>عدد الترانزستورات (تقريبي)</small></div></div>';
+  }
+  if (v === 'cards') {
+    return '<div class="viz-cards">' + items.map(function (it, k) {
+      return '<div class="viz-card" data-i="' + k + '"><b>' + UI.esc(it.l) + '</b><span>' + UI.esc(it.s) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  if (v === 'split') {
+    var html = '<div class="viz-split">';
+    for (i = 0; i < Math.min(2, items.length); i++) {
+      html += '<div class="viz-side" data-i="' + i + '"><b>' + UI.esc(items[i].l) + '</b><span>' + UI.esc(items[i].s) + '</span></div>';
+    }
+    html += '</div>';
+    if (items[2]) html += '<div class="viz-bottom" data-i="2"><b>' + UI.esc(items[2].l) + '</b><span>' + UI.esc(items[2].s) + '</span></div>';
+    return html;
+  }
+  if (v === 'layers') {
+    return '<div class="viz-layers">' + items.map(function (it, k) {
+      return '<div class="viz-layer" data-i="' + k + '" style="--k:' + k + '"><b>' + UI.esc(it.l) + '</b><span>' + UI.esc(it.s) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  return '<div class="viz-flow">' + items.map(function (it, k) {
+    return '<div class="viz-node" data-i="' + k + '"><b>' + UI.esc(it.l) + '</b><span>' + UI.esc(it.s) + '</span></div>' +
+      (k < items.length - 1 ? '<span class="viz-arrow" aria-hidden="true">←</span>' : '');
+  }).join('') + '</div>';
+}
+
+function renderScenes(lesson) {
+  var scenes = lesson.scenes || [];
+  if (!scenes.length) return '';
+  return '<div class="scenes">' + scenes.map(function (sc, k) {
+    var steps = (sc.steps && sc.steps.length) ? sc.steps : (sc.items || []).map(function (it) { return it.l; });
+    return '<article class="scene" data-scene="' + k + '">' +
+      '<header class="scene-head"><h3>' + UI.esc(sc.title) + '</h3><span class="scene-tag">مشهد ' + (k + 1) + '</span></header>' +
+      '<div class="scene-stage">' + sceneStage(sc) + '</div>' +
+      '<p class="scene-step" data-step>' + UI.esc(steps[0] || '') + '</p>' +
+      '<div class="scene-bar"><button class="scene-btn" type="button" data-toggle aria-label="إيقاف/تشغيل الحركة">⏸</button>' +
+      '<span class="scene-dots">' + steps.map(function (_, si) {
+        return '<button type="button" class="scene-pip' + (si === 0 ? ' on' : '') + '" data-pip="' + si + '" aria-label="خطوة ' + (si + 1) + '"></button>';
+      }).join('') + '</span></div>' +
+      '<p class="scene-cap">' + UI.esc(sc.caption || '') + '</p>' +
+      '<span class="scene-sr" data-steps hidden>' + UI.esc(JSON.stringify(steps)) + '</span>' +
+      '</article>';
+  }).join('') + '</div>';
+}
+
+function initScenes() {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.scene'), function (card) {
+    var items = card.querySelectorAll('.scene-stage [data-i]');
+    var steps = [];
+    try { steps = JSON.parse(card.querySelector('[data-steps]').textContent || '[]'); } catch (e) { steps = []; }
+    var stepEl = card.querySelector('[data-step]');
+    var pips = card.querySelectorAll('[data-pip]');
+    var btn = card.querySelector('[data-toggle]');
+    var dots = card.querySelector('[data-dots]');
+    var count = card.querySelector('[data-count]');
+    var isChip = !!dots;
+    var n = items.length, idx = 0, timer = null, playing = true, visible = true;
+
+    function paintDots(k) {
+      if (!isChip) return;
+      var total = Math.min(32, Math.pow(2, k + 1));
+      var out = '';
+      for (var j = 0; j < total; j++) out += '<i></i>';
+      dots.innerHTML = out;
+      if (count) count.textContent = total === 32 ? '32+' : String(total);
+    }
+    function show(k) {
+      idx = k;
+      Array.prototype.forEach.call(items, function (el, j) { el.classList.toggle('on', j === k); });
+      Array.prototype.forEach.call(pips, function (pp, j) { pp.classList.toggle('on', j === k); });
+      if (stepEl) stepEl.textContent = steps[k] || '';
+      paintDots(k);
+    }
+    function tick() {
+      if (!playing || !visible) return;
+      show((idx + 1) % Math.max(n, 1));
+      timer = setTimeout(tick, 2200);
+    }
+    function start() { clearTimeout(timer); if (playing && visible) timer = setTimeout(tick, 1500); }
+    function setPlaying(on) {
+      playing = on; clearTimeout(timer);
+      if (btn) { btn.textContent = on ? '⏸' : '▶'; btn.setAttribute('aria-pressed', String(!on)); }
+      if (on) start();
+    }
+    if (reduce) {
+      Array.prototype.forEach.call(items, function (el) { el.classList.add('on'); });
+      paintDots(n - 1);
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    show(0);
+    if (btn) btn.addEventListener('click', function () { setPlaying(!playing); });
+    Array.prototype.forEach.call(pips, function (pp) {
+      pp.addEventListener('click', function () { show(parseInt(pp.getAttribute('data-pip'), 10) || 0); clearTimeout(timer); if (playing) start(); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible) { if (playing) start(); } else clearTimeout(timer);
+      }, { threshold: 0.15 }).observe(card);
+    }
+    start();
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   Store.init(); UI.fillBrand();
   var id = UI.qs('id');
@@ -126,6 +244,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (p.kind === 'video') {
       html += '<section class="part part--video' + (p.url ? '' : ' part--empty') + '"><h2>' + UI.esc(p.title) + ' <span class="pill">فيديو</span></h2>' + renderVideo(p) + '</section>';
     } else if (p.kind === 'notes' && p.title === 'Study Notes') {
+      html += (lesson.scenes && lesson.scenes.length)
+        ? '<section class="part"><h2>مشاهد متحركة <span class="pill">شرح بصري</span></h2><p class="scenes-intro">كل مشهد بيمشي خطوة خطوة — اضغط على النقط أو استخدم زر التشغيل/الإيقاف.</p>' + renderScenes(lesson) + '</section>'
+        : '';
       html += '<section class="part"><h2>Study Notes <span class="pill">ملاحظات</span></h2><div class="notes">' +
         renderSections(lesson.sections || []) +
         (lesson.figure ? '<p style="color:var(--muted);font-size:13.5px">' + UI.esc(lesson.figure) + '</p>' : '') + '</div></section>' +
@@ -143,11 +264,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
   document.getElementById('content').innerHTML = html;
+  initScenes();
 
   document.getElementById('partsNav').innerHTML = parts.map(function (p) {
     var k = p.kind === 'video' ? 'فيديو' : (p.kind === 'quiz' ? qCount + ' سؤال' : 'ملاحظات');
     return '<li><span>' + UI.esc(p.title) + '</span><span class="k">' + k + '</span></li>';
   }).join('');
+  if (lesson.scenes && lesson.scenes.length) {
+    document.getElementById('partsNav').insertAdjacentHTML('afterbegin', '<li><span>مشاهد متحركة</span><span class="k">' + lesson.scenes.length + ' مشهد</span></li>');
+  }
 
   var ls = Store.lessons(lesson.unitId);
   var i = ls.findIndex(function (l) { return l.id === lesson.id; });

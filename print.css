@@ -67,3 +67,9 @@
   .sheet-mode #printSheet{display:block !important}
   .sheet-mode .review-item{break-inside:avoid}
 }
+
+/* المشاهد المتحركة في الطباعة: تظهر كل العناصر ثابتة بدون أزرار */
+.scene,.viz-tl,.viz-card,.viz-node,.viz-side,.viz-layer,.viz-bottom,.viz-dots i{opacity:1 !important;transform:none !important;animation:none !important}
+.scene-bar,.scene-step,.scenes-intro{display:none !important}
+.scene{border:1px solid #ccc !important;background:#fff !important;break-inside:avoid}
+.scene-cap{color:#333 !important;border-top:1px solid #ddd !important}
