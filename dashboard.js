@@ -122,9 +122,9 @@
       '<div class="field full"><label>الاسم بالإنجليزي (اختياري)</label><input id="lEn" dir="ltr" value="' + E(l.titleEn || '') + '"></div>' +
       '<div class="field full"><label>الفكرة الأساسية / ملخص</label><textarea id="lSum" rows="2">' + E(l.summary || '') + '</textarea></div>' +
       '<div class="field full"><label>الأهداف (كل هدف في سطر)</label><textarea id="lGoals" rows="3">' + E((l.goals || []).join('\n')) + '</textarea></div>' +
-      '<div class="field"><label>فيديو الشرح (يوتيوب أو mp4)</label><input id="lV1" dir="ltr" value="' + E(v1) + '" placeholder="https://youtu.be/... أو videos/lesson.mp4"></div>' +
-      '<div class="field"><label>فيديو Practice & Review</label><input id="lV2" dir="ltr" value="' + E(v2) + '" placeholder="https://... أو videos/practice.mp4"></div>' +
-      '<div class="field full"><label>صور ورسوم متحركة (كل عنصر في سطر: المسار | الوصف)</label><textarea id="lMedia" rows="3" dir="ltr" placeholder="img/fig1.png | الشكل 1-1">' + E(media) + '</textarea></div>' +
+      '<div class="field"><label>فيديو الشرح (يوتيوب أو mp4)</label><input id="lV1" dir="ltr" value="' + E(v1) + '" placeholder="https://youtu.be/... أو assets/videos/lesson.mp4"></div>' +
+      '<div class="field"><label>فيديو Practice & Review</label><input id="lV2" dir="ltr" value="' + E(v2) + '" placeholder="https://... أو assets/videos/practice.mp4"></div>' +
+      '<div class="field full"><label>صور ورسوم متحركة (كل عنصر في سطر: المسار | الوصف)</label><textarea id="lMedia" rows="3" dir="ltr" placeholder="assets/img/fig1.png | الشكل 1-1">' + E(media) + '</textarea></div>' +
       '</div><div class="expl" style="margin-top:8px">محتوى الشرح (Study Notes) والمصطلحات بتتعدل من تبويب «استيراد وتصدير» أو بتحرير JSON للدرس من تبويب الأسئلة/المحتوى.</div>',
       function () {
         var obj = Object.assign({}, l, {

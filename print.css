@@ -3,7 +3,7 @@
   @page{size:A4;margin:14mm 12mm 16mm}
   html,body{background:#fff !important;color:#111 !important}
   body{font-size:11.5pt;line-height:1.7;animation:none !important}
-  body::before,body::after,#scrollbar,.marquee{display:none !important}
+  body::before,body::after,#scrollbar,.marquee,.bg-fx,.code-window{display:none !important}
   .site-header,.site-footer,.nav,.menu-toggle,.btn,.exam-actions,.navgrid,.legend,
   .dash-side,.toast,.no-print,.hero-actions,.video-frame,.hero-stats,.side-card,.eyebrow,.hero::before,.hero::after{display:none !important}
   body{padding-bottom:16mm}

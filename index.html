@@ -12,7 +12,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html">
-      <span class="brand-logo">س ز</span>
+      <span class="brand-logo"><img src="logo.png" alt="ZaherTech" width="34" height="34"></span>
       <span class="brand-text">
         <span class="brand-name" data-brand="name">مستر سامح زاهر</span>
         <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span>
@@ -34,6 +34,13 @@
 <div class="print-brand" data-print-brand></div>
 
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-lines"></div>
+    <canvas class="fx-neural" id="heroNeural"></canvas>
+    <div class="glow-orb" style="width:420px;height:420px;background:#2e6bff;top:-140px;left:-80px;opacity:.24"></div>
+    <div class="glow-orb" style="width:360px;height:360px;background:#ff7a18;bottom:-120px;right:-60px;opacity:.2"></div>
+    <img class="hero-mark" src="logo.png" alt="">
+  </div>
   <div class="container hero-grid">
     <div>
       <span class="eyebrow">Programming &amp; AI · الصف الثاني الثانوي · 2026–2027</span>
@@ -45,6 +52,7 @@
       </div>
       <div class="hero-stats" id="heroStats"></div>
     </div>
+    <div class="hero-visual">
     <aside class="teacher-card">
       <div class="teacher-photo">
         <img data-brand="photo" src="photo.jpg" alt="صورة مستر سامح زاهر">
@@ -54,6 +62,23 @@
       <div class="school" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</div>
       <a class="phone" href="tel:01228802004" data-brand="phone">01228802004</a>
     </aside>
+
+    <div class="code-window" id="codeWindow" dir="ltr" aria-hidden="true">
+      <div class="cw-bar">
+        <span class="cw-dot" style="background:#ff5f57"></span>
+        <span class="cw-dot" style="background:#febc2e"></span>
+        <span class="cw-dot" style="background:#28c840"></span>
+        <span class="cw-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg> neural_net.py</span>
+        <span class="cw-lang">Python</span>
+        <button class="cw-toggle" type="button" data-code-toggle aria-label="إيقاف / تشغيل الكتابة">⏸</button>
+      </div>
+      <div class="cw-body"><div class="cw-lines" id="codeLines"></div></div>
+      <div class="cw-foot">
+        <span class="cw-status"><i></i><span id="codeStatus">جاري الكتابة والتشغيل…</span></span>
+        <span class="cw-badge">ZaherTech · Python</span>
+      </div>
+    </div>
+    </div>
   </div>
 </section>
 
