@@ -19,17 +19,19 @@
     state: null,
 
     init: function (opts) {
-      var qs = Store.questions();
+      var qs = Store.questions();  /* أسئلة الصف النشط بس */
       var scope = opts.scope || 'all';
       if (scope === 'unit' && opts.unit) qs = qs.filter(function (q) { return q.unitId === opts.unit; });
       if (scope === 'lesson' && opts.lesson) qs = qs.filter(function (q) { return q.lessonId === opts.lesson; });
       if (scope === 'weak' && opts.lessons) qs = qs.filter(function (q) { return opts.lessons.indexOf(q.lessonId) !== -1; });
       var count = opts.count || 25;
       var picked = shuffle(qs).slice(0, Math.min(count, qs.length));
+      var limit = Number(opts.limitSec || 0);
       this.state = {
         questions: picked, answers: {}, flags: {}, idx: 0, finished: false,
         scope: scope, unit: opts.unit || null, lesson: opts.lesson || null,
-        title: opts.title || 'امتحان', order: {}, startedAt: Date.now()
+        title: opts.title || 'امتحان', order: {}, startedAt: Date.now(),
+        grade: Store.grade(), limitSec: limit, deadline: limit ? (Date.now() + limit * 1000) : 0
       };
       picked.forEach(function (q) {
         if (q.type === 'order') {
@@ -94,15 +96,29 @@
       return { per: per, sum: sum, pct: pct, byUnit: byUnit, byLesson: byLesson, byType: byType, count: per.length };
     },
 
+    remaining: function () {
+      var st = this.state;
+      if (!st || !st.deadline) return null;
+      return Math.max(0, Math.round((st.deadline - Date.now()) / 1000));
+    },
+
     save: function (res) {
       var st = this.state;
       Store.addResult({
+        grade: st.grade, limitSec: st.limitSec || 0,
         title: st.title, scope: st.scope, unit: st.unit, lesson: st.lesson,
         pct: res.pct, correct: Math.round(res.sum * 10) / 10, total: res.count,
         byType: Object.keys(res.byType).map(function (t) { return { type: t, pct: Math.round(res.byType[t].got / res.byType[t].total * 100) }; }),
         byLesson: Object.keys(res.byLesson).map(function (l) { return { lessonId: l, pct: Math.round(res.byLesson[l].got / res.byLesson[l].total * 100) }; }),
         seconds: Math.round((Date.now() - st.startedAt) / 1000)
       });
+    },
+
+    weakByUnit: function (res, limit) {
+      var arr = Object.keys(res.byUnit).map(function (u) {
+        return { unitId: u, pct: Math.round(res.byUnit[u].got / res.byUnit[u].total * 100) };
+      }).sort(function (a, b) { return a.pct - b.pct; });
+      return arr.slice(0, limit || 2);
     },
 
     weakLessons: function (res, limit) {

@@ -24,28 +24,51 @@
     }).join('');
   }
 
+  function gradeBar() {
+    var cur = Store.grade();
+    return '<div class="grade-bar no-print">' + Store.grades().map(function (g) {
+      return '<button class="btn ' + (cur === g.id ? 'btn-gold' : 'btn-ghost') + ' btn-sm" data-grade="' + g.id + '">' +
+        E(g.name) + (g.id === 'g1' ? ' · تدريب' : '') + '</button>';
+    }).join('') + '<span style="font-size:12.5px;color:var(--muted)">التبويبات والبيانات بتخص القسم المختار</span></div>';
+  }
+  function bindGradeBar() {
+    var bar = el('panel').querySelector('.grade-bar');
+    if (!bar) return;
+    bar.querySelectorAll('[data-grade]').forEach(function (b) {
+      b.addEventListener('click', function () { Store.setGrade(b.dataset.grade); overview(); });
+    });
+  }
+
   /* ---------- نظرة عامة ---------- */
   function overview() {
     var qs = Store.questions(), byType = {};
+    var allQ = Store.allQuestions();
     qs.forEach(function (q) { byType[q.type] = (byType[q.type] || 0) + 1; });
     var res = Store.results();
-    var h = '<h2>نظرة عامة</h2><div class="cards grid-4" style="gap:12px">' +
+    var g1Lessons = (Store.all().lessons || []).filter(function (l) { return l.grade === 'g1'; });
+    var g1Done = Store.reviewedLessons().filter(function (id) { return g1Lessons.some(function (l) { return l.id === id; }); }).length;
+    var h = '<h2>نظرة عامة</h2>' + gradeBar() + '<div class="cards grid-4" style="gap:12px">' +
       '<div class="card"><h3 style="font-size:26px;color:var(--gold)">' + Store.units().length + '</h3><p>وحدات</p></div>' +
       '<div class="card"><h3 style="font-size:26px;color:var(--gold)">' + (Store.all().lessons || []).length + '</h3><p>دروس</p></div>' +
-      '<div class="card"><h3 style="font-size:26px;color:var(--gold)">' + qs.length + '</h3><p>أسئلة</p></div>' +
+      '<div class="card"><h3 style="font-size:26px;color:var(--gold)">' + qs.length + '</h3><p>أسئلة القسم الحالي</p><p style="font-size:12px;color:var(--muted)">إجمالي المنصة: ' + allQ.length + '</p></div>' +
       '<div class="card"><h3 style="font-size:26px;color:var(--gold)">' + res.length + '</h3><p>نتائج محفوظة</p></div></div>' +
       '<h3 style="margin-top:20px;color:var(--green-800);font-size:16px">الأسئلة حسب النوع</h3>' +
       '<div class="bars" style="margin-top:8px">' + Object.keys(byType).map(function (t) {
         var p = Math.round(byType[t] / qs.length * 100);
         return '<div class="bar-row"><div><span>' + E(Exam.TYPE_LABEL[t] || t) + ' — ' + byType[t] + ' سؤال</span><div class="bar"><i class="ok" style="width:' + p + '%"></i></div></div><div style="text-align:left;font-weight:800">' + byType[t] + '</div></div>';
       }).join('') + '</div>' +
-      '<div class="expl" style="margin-top:18px"><b>ملاحظة:</b> كل البيانات محفوظة على المتصفح ده (localStorage). اعمل «تصدير» من تبويب «استيراد وتصدير» كل فترة كنسخة احتياطية.</div>';
+      '<div class="expl" style="margin-top:18px"><b>مراجعة محتوى الصف الأول:</b> اتراجع ' + g1Done + ' من ' + g1Lessons.length + ' درس. ' +
+      '<a href="#" data-goto-review style="color:var(--gold-2);font-weight:800">افتح تبويب مراجعة المحتوى</a></div>' +
+      '<div class="expl" style="margin-top:12px"><b>ملاحظة:</b> كل البيانات محفوظة على المتصفح ده (localStorage). اعمل «تصدير» من تبويب «استيراد وتصدير» كل فترة كنسخة احتياطية.</div>';
     el('panel').innerHTML = h;
+    bindGradeBar();
+    var gr = el('panel').querySelector('[data-goto-review]');
+    if (gr) gr.addEventListener('click', function (e) { e.preventDefault(); showTab('review'); });
   }
 
   /* ---------- الوحدات والدروس ---------- */
   function unitsTab() {
-    var h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>الوحدات والدروس</h2>' +
+    var h = gradeBar() + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>الوحدات والدروس</h2>' +
       '<button class="btn btn-gold btn-sm" id="addUnit">+ وحدة جديدة</button></div>';
     h += Store.units().map(function (u) {
       var ls = Store.lessons(u.id);
@@ -67,6 +90,7 @@
 
     el('panel').innerHTML = h;
 
+    bindGradeBar();
     el('addUnit').addEventListener('click', function () { unitModal(null); });
     el('panel').querySelectorAll('[data-edu]').forEach(function (b) { b.addEventListener('click', function () { unitModal(Store.unit(b.dataset.edu)); }); });
     el('panel').querySelectorAll('[data-du]').forEach(function (b) {
@@ -150,7 +174,7 @@
     var qs = Store.questions().filter(function (q) {
       return (!filterUnit || q.unitId === filterUnit) && (!filterLesson || q.lessonId === filterLesson);
     });
-    var h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>الأسئلة (' + qs.length + ')</h2>' +
+    var h = gradeBar() + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>الأسئلة (' + qs.length + ')</h2>' +
       '<button class="btn btn-gold btn-sm" id="addQ">+ سؤال جديد</button></div>' +
       '<div class="form-grid" style="margin:12px 0">' +
       '<div class="field"><label>فلترة بالوحدة</label><select id="fUnit"><option value="">كل الوحدات</option>' + optsUnits(filterUnit) + '</select></div>' +
@@ -166,6 +190,7 @@
       }).join('') + '</tbody></table></div>';
     el('panel').innerHTML = h;
 
+    bindGradeBar();
     el('fUnit').addEventListener('change', function () { questionsTab(el('fUnit').value, ''); });
     el('fLesson').addEventListener('change', function () { questionsTab(el('fUnit').value, el('fLesson').value); });
     el('addQ').addEventListener('click', function () { questionModal(null, filterLesson || '', filterUnit || ''); });
@@ -295,6 +320,40 @@
     el('panel').innerHTML = h;
   }
 
+  /* ---------- مراجعة محتوى الصف الأول ---------- */
+  function reviewTab() {
+    var units = Store.allUnits().filter(function (u) { return u.grade === 'g1'; });
+    var lessons = (Store.all().lessons || []).filter(function (l) { return l.grade === 'g1'; });
+    var done = Store.reviewedLessons();
+    var pct = lessons.length ? Math.round(lessons.filter(function (l) { return done.indexOf(l.id) !== -1; }).length / lessons.length * 100) : 0;
+    var h = '<h2>مراجعة المحتوى — الصف الأول</h2>' +
+      '<div class="expl" style="margin-bottom:14px"><b>ليه التبويب ده؟</b> محتوى القسم التدريبي (شرح + أسئلة) مكتوب من المنهج ومن معرفة عامة، ' +
+      'فكل درس معلَّم إنه <b>محتاج مراجعة من المستر</b>. علّم الدرس لما تراجعه، والعلامة بتتحفظ على الجهاز ده.</div>' +
+      '<div class="card" style="margin-bottom:16px"><b>التقدم:</b> ' + lessons.filter(function (l) { return done.indexOf(l.id) !== -1; }).length +
+      ' من ' + lessons.length + ' درس (' + pct + '%)<div class="bar" style="margin-top:8px"><i class="' + (pct >= 80 ? 'ok' : (pct >= 50 ? 'warn' : 'bad')) + '" style="width:' + pct + '%"></i></div></div>';
+
+    h += units.map(function (u) {
+      var ls = Store.lessons(u.id);
+      return '<div class="unit open" style="margin-top:14px"><div class="unit-head"><div class="unit-code">' + E(u.code) + '</div>' +
+        '<div class="unit-title"><h3>' + E(u.title) + '</h3><span>' + E(u.titleEn || '') + '</span></div>' +
+        '<div class="unit-count">' + ls.length + ' دروس</div></div>' +
+        '<div class="unit-body"><table class="table"><thead><tr><th>الكود</th><th>الدرس</th><th>أسئلة</th><th>مراجعة</th><th></th></tr></thead><tbody>' +
+        ls.map(function (l) {
+          var ok = done.indexOf(l.id) !== -1;
+          return '<tr><td>' + E(l.code) + '</td><td>' + E(l.title) + '</td><td>' + Store.questions(l.id).length + '</td>' +
+            '<td>' + (ok ? '<span class="tag ok">اتراجع</span>' : '<span class="tag warn">محتاج مراجعة</span>') + '</td>' +
+            '<td class="row-actions"><button class="btn btn-ghost btn-sm" data-rv="' + l.id + '">' + (ok ? 'شيل العلامة' : 'علّم كمراجَع') + '</button>' +
+            '<a class="btn btn-ghost btn-sm" href="lesson.html?id=' + encodeURIComponent(l.id) + '">افتح</a></td></tr>';
+        }).join('') + '</tbody></table></div></div>';
+    }).join('');
+
+    h += '<div class="expl" style="margin-top:16px"><b>ملاحظة:</b> علامات المراجعة بتتحفظ على المتصفح ده بس. لو عايز تنقلها، اعمل تصدير من تبويب «استيراد وتصدير».</div>';
+    el('panel').innerHTML = h;
+    el('panel').querySelectorAll('[data-rv]').forEach(function (b) {
+      b.addEventListener('click', function () { Store.toggleReviewed(b.dataset.rv); reviewTab(); });
+    });
+  }
+
   /* ---------- الإعدادات ---------- */
   function settingsTab() {
     var s = Store.settings();
@@ -322,7 +381,7 @@
   }
 
   /* ---------- التشغيل ---------- */
-  var TABS = { overview: overview, units: unitsTab, questions: function () { questionsTab(); }, content: contentTab, results: resultsTab, settings: settingsTab };
+  var TABS = { overview: overview, units: unitsTab, questions: function () { questionsTab(); }, review: reviewTab, content: contentTab, results: resultsTab, settings: settingsTab };
 
   function showTab(name) {
     el('panel').querySelectorAll && null;

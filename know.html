@@ -13,7 +13,7 @@
       <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
     <button class="menu-toggle" aria-label="القائمة">☰</button>
     <nav class="nav">
-      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="index.html">الرئيسية</a><a href="grades.html">الصفوف</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
       <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
     </nav>
   </div>
@@ -36,7 +36,9 @@
         <p>الاختبار بياخد حوالي 20 دقيقة، وتقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
           <a class="btn btn-gold" href="exam.html?scope=all&count=25&title=اعرف%20مستواك">ابدأ الاختبار (25 سؤال)</a>
+          <a class="btn btn-ghost" href="exam.html?scope=all&count=25&minutes=30&title=اعرف%20مستواك%20-%20بالوقت">اختبار بالوقت (30 دقيقة)</a>
           <a class="btn btn-ghost" href="courses.html">اختار وحدة معينة</a>
+          <div id="gradeNote" style="margin-top:12px"></div>
         </div>
         <div class="expl" style="margin-top:16px"><b>إزاي بيتحسب مستواك؟</b> كل سؤال ليه درجة، والتوصيل والترتيب بيتحسبوا بالجزء الصح. التقرير بيقسّم النتيجة على الوحدة والدرس ونوع السؤال.</div>
       </div>
@@ -62,7 +64,7 @@
       <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
         <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
         <p style="font-size:13.5px;color:var(--muted)" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
-      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>المنصة</h4><a href="grades.html">الصفوف</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
       <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
     </div>
     <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
@@ -70,12 +72,18 @@
 </footer>
 <div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
 
-<script src="seed.js"></script><script src="questions.js"></script>
-<script src="store.js"></script><script src="app.js"></script>
+<script src="seed.js"></script><script src="questions.js"></script><script src="seed-g1.js"></script>
+<script src="store.js"></script><script src="app.js"></script><script src="g1.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   Store.init(); UI.fillBrand();
-  var rs = Store.results();
+  var gnote = document.getElementById('gradeNote');
+  if (gnote) {
+    var gi = Store.gradeInfo();
+    gnote.innerHTML = '<div class="expl" style="font-size:13px"><b>القسم:</b> ' + UI.esc(gi.name) +
+      (Store.isPractice() ? ' — تدريب، مش الامتحان الرسمي.' : '') + ' <a href="grades.html" style="color:var(--gold-2)">تغيير</a></div>';
+  }
+  var rs = Store.results().filter(function (r) { return !r.grade || r.grade === Store.grade(); });
   if (!rs.length) return;
   var r = rs[0];
   document.getElementById('lastResult').innerHTML =

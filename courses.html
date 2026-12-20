@@ -13,7 +13,7 @@
       <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
     <button class="menu-toggle" aria-label="القائمة">☰</button>
     <nav class="nav">
-      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="index.html">الرئيسية</a><a href="grades.html">الصفوف</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
       <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
     </nav>
   </div>
@@ -22,9 +22,10 @@
 
 <div class="page-head">
   <div class="container">
-    <div class="crumbs">الرئيسية / الكورسات</div>
+    <div class="crumbs">الرئيسية / <a href="grades.html" style="color:var(--gold-2)">الصفوف</a> / الكورسات</div>
     <h1>الكورسات</h1>
     <p>اختار الكورس، وبعدها اختار الوحدة والدرس اللي عايز تبدأ بيه.</p>
+    <div id="gradeHead" style="margin-top:18px"></div>
   </div>
 </div>
 
@@ -38,8 +39,9 @@
   <div class="container">
     <div class="section-head"><div class="section-label">الوحدات</div><h2>كل الوحدات والدروس</h2></div>
     <div id="units"></div>
-    <div style="text-align:center;margin-top:20px">
+    <div style="text-align:center;margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap" id="examCtas">
       <a class="btn btn-gold" href="exam.html">امتحان شامل (25 سؤال)</a>
+      <a class="btn btn-ghost" href="exam.html?scope=all&count=25&minutes=30&title=امتحان%20تجريبي%20بالوقت">امتحان تجريبي بالوقت (30 دقيقة)</a>
     </div>
   </div>
 </section>
@@ -50,7 +52,7 @@
       <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
         <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
         <p style="font-size:13.5px;color:var(--muted)" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
-      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>المنصة</h4><a href="grades.html">الصفوف</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
       <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
     </div>
     <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
@@ -58,12 +60,18 @@
 </footer>
 <div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
 
-<script src="seed.js"></script><script src="questions.js"></script>
-<script src="store.js"></script><script src="app.js"></script>
+<script src="seed.js"></script><script src="questions.js"></script><script src="seed-g1.js"></script>
+<script src="store.js"></script><script src="app.js"></script><script src="g1.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   Store.init(); UI.fillBrand();
-  var courses = Store.all().courses || [];
+  var courses = Store.courses();
+  var ginfo = Store.gradeInfo();
+  var gh = document.getElementById('gradeHead');
+  if (gh) {
+    gh.innerHTML = '<div class="section-label">القسم الحالي</div><h2>' + UI.esc(ginfo.name) + '</h2><p>' + UI.esc(ginfo.subtitle) +
+      '</p>' + (Store.isPractice() ? '<p class="practice-note" style="max-width:640px">تدريب من المنصة على نمط كيريو/TOFAS — <b>مش الامتحان الرسمي</b>، والمنصة مش تابعة لوزارة التربية والتعليم.</p>' : '');
+  }
   document.getElementById('courseList').innerHTML = courses.map(function (c) {
     var units = (c.units || []).map(function (id) { return Store.unit(id); }).filter(Boolean);
     var lessons = units.reduce(function (n, u) { return n + Store.lessons(u.id).length; }, 0);

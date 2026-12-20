@@ -13,7 +13,7 @@
       <span class="brand-sub">خبير البرمجة والذكاء الاصطناعي · مدرسة بلبيس الثانوية العسكرية بنين</span></span></a>
     <button class="menu-toggle" aria-label="القائمة">☰</button>
     <nav class="nav">
-      <a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
+      <a href="index.html">الرئيسية</a><a href="grades.html">الصفوف</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a>
       <a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a>
     </nav>
   </div>
@@ -39,13 +39,32 @@
         <tr><td><b>courses.html</b></td><td>الكورس وكل الوحدات والدروس.</td></tr>
         <tr><td><b>course.html?id=u1</b></td><td>وحدة واحدة بدروسها.</td></tr>
         <tr><td><b>lesson.html?id=l1-1</b></td><td>الدرس: مكان فيديو (يتضاف من لوحة التحكم: يوتيوب أو mp4)، مشاهد متحركة، Study Notes، Revision Card، واختبار الدرس.</td></tr>
-        <tr><td><b>exam.html</b></td><td>محرك الامتحانات: 25 سؤال، ستة أنواع، تصحيح فوري، تقرير مستوى.</td></tr>
+        <tr><td><b>grades.html</b></td><td>صفحة اختيار الصف: القسمين (الثاني الثانوي / الأول الثانوي التدريبي) والفاصل بينهم.</td></tr>
+        <tr><td><b>exam.html</b></td><td>محرك الامتحانات: 25 سؤال، ستة أنواع، تصحيح فوري، تقرير مستوى. بيقبل <code dir="ltr">?minutes=30</code> لامتحان بالوقت.</td></tr>
         <tr><td><b>know.html</b></td><td>«اعرف مستواك»: بيستخدم نفس المحرك ويوريك آخر نتيجة وأضعف الدروس.</td></tr>
         <tr><td><b>plan.html</b></td><td>مولّد الخطة الأسبوعية لحد تاريخ الامتحان.</td></tr>
         <tr><td><b>dashboard.html</b></td><td>لوحة التحكم بكلمة سر: وحدات، دروس، أسئلة، استيراد/تصدير، نتائج، إعدادات.</td></tr>
         <tr><td><b>help.html</b></td><td>الصفحة دي.</td></tr>
       </tbody>
     </table>
+
+
+    <h2 style="color:var(--green-800);margin-top:26px">قسم الصف الأول الثانوي (تدريب)</h2>
+    <div class="card" style="margin-bottom:16px">
+      <h3>إيه هو بالظبط؟</h3>
+      <p style="font-size:14px;color:var(--muted)">قسم مستقل جوه نفس المنصة، فيه 10 وحدات و27 درس و150 سؤال بنمط أسئلة كيريو (Qureo) وTOFAS:
+      اختيار من متعدد، صح/غلط، توصيل، أكمل، وترتيب خطوات. كل سؤال معاه شرح للإجابة الصح، وللاختيارات الغلط كمان.</p>
+      <p style="font-size:14px;color:var(--muted)"><b>مهم:</b> القسم ده <b>تدريب</b> على المنهج وعلى مهارات البرمجة والذكاء الاصطناعي.
+      هو <b>مش الامتحان الرسمي</b>، و<b>المنصة غير تابعة لوزارة التربية والتعليم</b>. المنصة مش بتدخل على حساب الطالب في منصة الوزارة،
+      ومش بتسحب أسئلة الامتحان الرسمي، ومفيش فيها أي حل تلقائي لامتحان رسمي.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h3>حالة المراجعة</h3>
+      <p style="font-size:14px;color:var(--muted)">محتوى القسم ده اتكتب من المنهج ومن معرفة عامة بالبرمجة والذكاء الاصطناعي، فكل درس وكل سؤال معلَّم
+      إنه <b>محتاج مراجعة من المستر</b> قبل الاعتماد النهائي. تقدر تتابع الحالة وتعلّم اللي راجعته من
+      <b>لوحة التحكم ← تبويب «مراجعة المحتوى»</b>.</p>
+      <div id="reviewSummary" style="margin-top:10px"></div>
+    </div>
 
     <h2 style="color:var(--green-800)">2) لوحة التحكم</h2>
     <p>افتح <code>dashboard.html</code> واكتب كلمة السر (الافتراضية <code dir="ltr">samah2027</code>، وتقدر تغيّرها من تبويب «الإعدادات»).</p>
@@ -102,7 +121,7 @@
       <div><div class="footer-brand"><div class="teacher-photo"><img data-brand="photo" src="photo.jpg" alt=""></div>
         <div><b style="color:#fff;display:block" data-brand="name">مستر سامح زاهر</b><span style="font-size:12.5px" data-brand="title">خبير البرمجة والذكاء الاصطناعي</span></div></div>
         <p style="font-size:13.5px;color:var(--muted)" data-brand="school">مدرسة بلبيس الثانوية العسكرية بنين</p></div>
-      <div><h4>المنصة</h4><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
+      <div><h4>المنصة</h4><a href="grades.html">الصفوف</a><a href="courses.html">الكورسات</a><a href="know.html">اعرف مستواك</a><a href="plan.html">خطتي</a><a href="exam.html">امتحان تجريبي</a></div>
       <div><h4>مساعدة</h4><a href="help.html">شرح المنصة</a><a href="dashboard.html">لوحة التحكم</a><a href="https://wa.me/201228802004" data-brand="wa">واتساب</a></div>
     </div>
     <div class="footer-bottom"><span>© <span data-brand="year">2026</span> مستر سامح زاهر</span><span>للتواصل: <a href="tel:01228802004" data-brand="phone" style="display:inline;direction:ltr">01228802004</a></span></div>
@@ -110,8 +129,25 @@
 </footer>
 <div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
 
-<script src="seed.js"></script><script src="questions.js"></script>
-<script src="store.js"></script><script src="app.js"></script>
+<script src="seed.js"></script><script src="questions.js"></script><script src="seed-g1.js"></script>
+<script src="store.js"></script><script src="app.js"></script><script src="g1.js"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){Store.init();UI.fillBrand();});</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('reviewSummary');
+  if (!box || !window.Store) return;
+  Store.init();
+  var lessons = (Store.all().lessons || []).filter(function (l) { return l.grade === 'g1'; });
+  var done = Store.reviewedLessons().filter(function (id) {
+    return lessons.some(function (l) { return l.id === id; });
+  }).length;
+  var pct = lessons.length ? Math.round(done / lessons.length * 100) : 0;
+  box.innerHTML = '<div class="bar-row"><div><div style="display:flex;justify-content:space-between;gap:8px">' +
+    '<span>دروس القسم التدريبي اللي اتراجعت</span><b>' + done + ' من ' + lessons.length + '</b></div>' +
+    '<div class="bar"><i class="' + (pct >= 80 ? 'ok' : (pct >= 50 ? 'warn' : 'bad')) + '" style="width:' + pct + '%"></i></div></div>' +
+    '<div style="text-align:left;font-weight:800">' + pct + '%</div></div>' +
+    '<a class="btn btn-ghost btn-sm" style="margin-top:10px" href="dashboard.html">افتح لوحة التحكم</a>';
+});
+</script>
 </body>
 </html>

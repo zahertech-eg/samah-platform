@@ -20,7 +20,7 @@
     </a>
     <button class="menu-toggle" aria-label="القائمة">☰</button>
     <nav class="nav">
-      <a href="index.html">الرئيسية</a>
+      <a href="index.html">الرئيسية</a><a href="grades.html">الصفوف</a>
       <a href="courses.html">الكورسات</a>
       <a href="know.html">اعرف مستواك</a>
       <a href="plan.html">خطتي</a>
@@ -191,6 +191,48 @@
   </div>
 </section>
 
+
+<section class="block" id="grades">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">الصفوف</div>
+      <h2>المنصة فيها قسمين — اختار صفك</h2>
+      <p>كل قسم لوحده: محتواه ودرجاته وأسئلته. الفاصل بينهم واضح، ومحتوى أولى ثانوي معلَّم إنه تدريب.</p>
+    </div>
+    <div class="grade-grid" id="gradeCards"></div>
+    <div style="text-align:center;margin-top:22px">
+      <a class="btn btn-soft" href="grades.html">صفحة اختيار الصف</a>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="g1intro">
+  <div class="container">
+    <div class="cards grid-2 reveal" style="align-items:center">
+      <div>
+        <div class="section-label">جديد · الصف الأول الثانوي</div>
+        <h2 style="color:var(--green-800);font-size:clamp(22px,2.6vw,30px)">قسم تدريبي بنمط كيريو وTOFAS</h2>
+        <p style="color:var(--muted)">وحدات من منهج أولى ثانوي + مهارات البرمجة الأساسية، وبنك أسئلة بخمسة أنواع، وشرح لكل اختيار: ليه صح وليه غلط. وفي الآخر امتحان تجريبي بالوقت وتقرير نقاط ضعف وخطة.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn btn-gold" data-go-g1>افتح قسم الصف الأول</button>
+          <a class="btn btn-ghost" href="help.html">إيه الفرق بينه وبين الامتحان الرسمي؟</a>
+        </div>
+        <p class="practice-note" style="text-align:right">القسم ده <b>تدريب من المنصة</b>، مش الامتحان الرسمي، والمنصة مش تابعة لوزارة التربية والتعليم.</p>
+      </div>
+      <div class="card">
+        <h3>إيه اللي جواه؟</h3>
+        <ul style="font-size:14px;color:var(--muted);line-height:2;padding-inline-start:1.1rem">
+          <li>10 وحدات و27 درس بملاحظات ومراجعة سريعة</li>
+          <li>150+ سؤال: اختيار من متعدد، صح/غلط، توصيل، أكمل، ترتيب</li>
+          <li>شرح لكل إجابة: الصح ليه صح، وكل اختيار تاني ليه غلط</li>
+          <li>امتحان تجريبي بالوقت + تقرير نقاط ضعف وخطة علاجية</li>
+          <li>«اعرف مستواك» و«خطتي» بيشتغلوا على نفس القسم</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block" style="padding-bottom:20px">
   <div class="container" style="text-align:center">
     <h2 style="color:var(--green-800)">جاهز تعرف مستواك؟</h2>
@@ -237,8 +279,10 @@
 <div class="print-footer">مستر سامح زاهر — خبير البرمجة والذكاء الاصطناعي — مدرسة بلبيس الثانوية العسكرية بنين — 01228802004</div>
 <script src="seed.js"></script>
 <script src="questions.js"></script>
+<script src="seed-g1.js"></script>
 <script src="store.js"></script>
 <script src="app.js"></script>
+<script src="g1.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   Store.init(); UI.fillBrand();
@@ -260,6 +304,29 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="course.html?id=' + encodeURIComponent(u.id) + '">افتح الوحدة</a></div>' +
       '</article>';
   }).join('');
+  var gc = document.getElementById('gradeCards');
+  if (gc) {
+    gc.innerHTML = Store.grades().map(function (g) {
+      var units = Store.units(g.id);
+      var lessons = units.reduce(function (n, u) { return n + Store.lessons(u.id).length; }, 0);
+      var qs = Store.questionsOfGrade(g.id).length;
+      var cur = Store.grade() === g.id;
+      var isG1 = g.id === 'g1';
+      return '<article class="grade-card ' + g.id + (cur ? ' active' : '') + '">' +
+        (cur ? '<span class="active-flag">القسم الحالي</span>' : '') +
+        '<span class="grade-tag">' + (isG1 ? 'تدريب · مش الامتحان الرسمي' : 'منهج') + '</span>' +
+        '<h3>' + UI.esc(g.name) + '</h3><p>' + UI.esc(g.subtitle) + '</p>' +
+        '<div class="grade-meta"><span><b>' + units.length + '</b>وحدات</span><span><b>' + lessons + '</b>دروس</span><span><b>' + qs + '</b>سؤال</span></div>' +
+        '<button class="btn ' + (cur ? 'btn-green' : 'btn-gold') + '" data-pick="' + g.id + '">' + (cur ? 'كمّل من هنا' : 'اختار القسم ده') + '</button>' +
+        '</article>';
+    }).join('');
+    gc.querySelectorAll('[data-pick]').forEach(function (b) {
+      b.addEventListener('click', function () { Store.setGrade(b.dataset.pick); location.href = 'courses.html'; });
+    });
+  }
+  document.querySelectorAll('[data-go-g1]').forEach(function (b) {
+    b.addEventListener('click', function () { Store.setGrade('g1'); location.href = 'courses.html'; });
+  });
   window.__observeReveals && window.__observeReveals(document);
   window.__countStats && window.__countStats();
 });
