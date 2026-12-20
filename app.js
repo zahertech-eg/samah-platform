@@ -99,23 +99,34 @@
     });
   };
 
-  /* عدّاد الأرقام */
+  /* عدّاد الأرقام — بيعدّ الأرقام الصحيحة بس مرة واحدة، والقيم المركّبة زي 24/7 بتفضل زي ما هي */
   function countUp(el) {
-    var raw = el.textContent.trim();
-    var m = raw.match(/^([\d٠-٩]+)(.*)$/);
-    if (!m || reduce) return;
-    var target = parseInt(m[1].replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }), 10);
-    if (!isFinite(target) || target < 2) return;
-    var suffix = m[2] || '', start = null, dur = 1100;
+    if (reduce || el.__countDone) return;
+    if (el.__countTarget === undefined) {
+      var raw = (el.textContent || '').trim();
+      var m = raw.match(/^([\d٠-٩]+)$/);
+      var target = m ? parseInt(m[1].replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }), 10) : NaN;
+      if (!m || !isFinite(target) || target < 2) { el.__countDone = true; return; }
+      el.__countTarget = target;
+    }
+    var goal = el.__countTarget, start = null, dur = 900;
+    if (el.__countGuard) clearTimeout(el.__countGuard);
+    function finish() {
+      if (el.__countDone) return;
+      el.__countDone = true;
+      if (el.__countGuard) { clearTimeout(el.__countGuard); el.__countGuard = null; }
+      el.textContent = String(goal);
+    }
     function step(ts) {
+      if (el.__countDone) return;
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(step);
+      el.textContent = String(Math.round(goal * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step); else finish();
     }
-    el.textContent = '0' + suffix;
-    requestAnimationFrame(step);
+    /* لو الحركة ما اشتغلتش (تبويب مخفي، متصفح وقّف rAF، جهاز بطيء) القيمة النهائية بتظهر على طول */
+    el.__countGuard = setTimeout(finish, dur + 400);
+    if (window.requestAnimationFrame) requestAnimationFrame(step); else finish();
   }
   window.__countStats = function () { $$('.hero-stat b, .stat-num').forEach(countUp); };
 
