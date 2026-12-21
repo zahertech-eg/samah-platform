@@ -37,7 +37,7 @@
         <h3>الصف الثاني الثانوي — منهج</h3>
         <p style="font-size:14px;color:var(--muted)">الوحدات والدروس والملاحظات وبنك الأسئلة الخاص بمنهج الصف الثاني، بنفس ترتيب الكتاب.</p>
         <ul style="font-size:13.5px;color:var(--muted);padding-inline-start:1.1rem">
-          <li>شرح وملاحظات ومشاهد متحركة لكل درس</li>
+          <li>شرح وملاحظات لكل درس، ومشاهد متحركة في الوحدات اللي اتعملت لها (الوحدة الأولى: 4 دروس)</li>
           <li>اختبار لكل درس وامتحان لكل وحدة</li>
           <li>تقرير مستوى وخطة أسبوعية</li>
         </ul>
@@ -47,7 +47,7 @@
         <p style="font-size:14px;color:var(--muted)">قسم تدريبي بنمط أسئلة كيريو وTOFAS، هدفه يفهمك المنهج ويدربك، ومش الامتحان الرسمي.</p>
         <ul style="font-size:13.5px;color:var(--muted);padding-inline-start:1.1rem">
           <li>وحدات من منهج أولى ثانوي + مهارات البرمجة الأساسية</li>
-          <li>خمسة أنواع أسئلة، وشرح لكل اختيار: ليه صح وليه غلط</li>
+          <li>ستة أنواع أسئلة (اختيار من متعدد، صح/غلط، أكمل، اختيار متعدد الإجابات، ترتيب، توصيل)، وشرح لكل اختيار: ليه صح وليه غلط</li>
           <li>امتحان تجريبي بالوقت وتقرير نقاط ضعف وخطة علاجية</li>
         </ul>
       </div>
@@ -81,7 +81,20 @@
 document.addEventListener('DOMContentLoaded', function () {
   Store.init(); UI.fillBrand();
   var cur = Store.grade();
+  /* الأرقام بتتحسب من المحتوى المشحون مع الصفحة (seed)، فمش بتتأثر ببيانات المتصفح المحفوظة */
+  function seedStats(gradeId) {
+    if (gradeId === 'g1' && window.SEED_G1) {
+      var g = window.SEED_G1;
+      return { units: (g.units || []).length, lessons: (g.lessons || []).length, qs: (g.questions || []).length };
+    }
+    if (gradeId === 'g2' && window.SEED && window.SEED_QUESTIONS) {
+      return { units: (window.SEED.units || []).length, lessons: (window.SEED.lessons || []).length, qs: window.SEED_QUESTIONS.length };
+    }
+    return null;
+  }
   function stats(gradeId) {
+    var shipped = seedStats(gradeId);
+    if (shipped) return shipped;
     var units = Store.units(gradeId);
     var lessons = units.reduce(function (n, u) { return n + Store.lessons(u.id).length; }, 0);
     var qs = Store.questionsOfGrade(gradeId).length;

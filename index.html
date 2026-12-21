@@ -212,7 +212,7 @@
       <div>
         <div class="section-label">جديد · الصف الأول الثانوي</div>
         <h2 style="color:var(--green-800);font-size:clamp(22px,2.6vw,30px)">قسم تدريبي بنمط كيريو وTOFAS</h2>
-        <p style="color:var(--muted)">وحدات من منهج أولى ثانوي + مهارات البرمجة الأساسية، وبنك أسئلة بخمسة أنواع، وشرح لكل اختيار: ليه صح وليه غلط. وفي الآخر امتحان تجريبي بالوقت وتقرير نقاط ضعف وخطة.</p>
+        <p style="color:var(--muted)">وحدات من منهج أولى ثانوي + مهارات البرمجة الأساسية، وبنك أسئلة بستة أنواع، وشرح لكل اختيار: ليه صح وليه غلط. وفي الآخر امتحان تجريبي بالوقت وتقرير نقاط ضعف وخطة.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
           <button class="btn btn-gold" data-go-g1>افتح قسم الصف الأول</button>
           <a class="btn btn-ghost" href="help.html">إيه الفرق بينه وبين الامتحان الرسمي؟</a>
@@ -223,7 +223,7 @@
         <h3>إيه اللي جواه؟</h3>
         <ul style="font-size:14px;color:var(--muted);line-height:2;padding-inline-start:1.1rem">
           <li>10 وحدات و27 درس بملاحظات ومراجعة سريعة</li>
-          <li>150+ سؤال: اختيار من متعدد، صح/غلط، توصيل، أكمل، ترتيب</li>
+          <li>150 سؤال بستة أنواع: اختيار من متعدد، صح/غلط، أكمل، اختيار متعدد الإجابات، ترتيب، توصيل</li>
           <li>شرح لكل إجابة: الصح ليه صح، وكل اختيار تاني ليه غلط</li>
           <li>امتحان تجريبي بالوقت + تقرير نقاط ضعف وخطة علاجية</li>
           <li>«اعرف مستواك» و«خطتي» بيشتغلوا على نفس القسم</li>
@@ -307,9 +307,14 @@ document.addEventListener('DOMContentLoaded', function () {
   var gc = document.getElementById('gradeCards');
   if (gc) {
     gc.innerHTML = Store.grades().map(function (g) {
+      var shipped = (g.id === 'g1' && window.SEED_G1)
+        ? { units: (SEED_G1.units || []).length, lessons: (SEED_G1.lessons || []).length, qs: (SEED_G1.questions || []).length }
+        : (g.id === 'g2' && window.SEED && window.SEED_QUESTIONS)
+          ? { units: (SEED.units || []).length, lessons: (SEED.lessons || []).length, qs: SEED_QUESTIONS.length }
+          : null;
       var units = Store.units(g.id);
-      var lessons = units.reduce(function (n, u) { return n + Store.lessons(u.id).length; }, 0);
-      var qs = Store.questionsOfGrade(g.id).length;
+      var lessons = shipped ? shipped.lessons : units.reduce(function (n, u) { return n + Store.lessons(u.id).length; }, 0);
+      var qs = shipped ? shipped.qs : Store.questionsOfGrade(g.id).length;
       var cur = Store.grade() === g.id;
       var isG1 = g.id === 'g1';
       return '<article class="grade-card ' + g.id + (cur ? ' active' : '') + '">' +
